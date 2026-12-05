@@ -45,6 +45,7 @@ int MPI_Send(const std::size_t*, int, int, int, int, int);
 int MPI_Recv(int*, int, int, int, int, int, int);
 int MPI_Recv(double*, int, int, int, int, int, int);
 int MPI_Recv(std::size_t*, int, int, int, int, int, int);
+int MPI_Bcast(bool*, int, int, int, int);
 int MPI_Bcast(int*, int, int, int, int);
 int MPI_Bcast(double*, int, int, int, int);
 int MPI_Bcast(std::size_t*, int, int, int, int);

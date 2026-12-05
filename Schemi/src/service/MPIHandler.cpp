@@ -63,6 +63,10 @@ int MPI_Recv(std::size_t*, int, int, int, int, int, int)
 {
 	return 73;
 }
+int MPI_Bcast(bool*, int, int, int, int)
+{
+	return 81;
+}
 int MPI_Bcast(int*, int, int, int, int)
 {
 	return 81;

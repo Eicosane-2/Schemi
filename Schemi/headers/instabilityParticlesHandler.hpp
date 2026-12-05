@@ -93,7 +93,8 @@ class instabilityParticlesHandler
 
 	volumeField<scalar> formProfile(
 			const std::array<std::size_t, 2> & substancesIndex,
-			const vector & tracerPosition, const scalar radiusOfInfluence,
+			const std::size_t tracerParticleIndex,
+			const volumeField<std::size_t> & cellNearestParticle,
 			const concentrationsPack<cubicCell> & concentrations,
 			const boundaryConditionValue & bnc) const;
 

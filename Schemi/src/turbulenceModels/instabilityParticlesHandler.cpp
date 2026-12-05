@@ -123,12 +123,12 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 
 					if (notRoot(std::get<0>(nodeParticleLocated)))
 					{
-						MPI_Send(positionData.data(), 2, schemi_MPI_SIZE,
-								parallelism.root,
+						MPI_Send(positionData.data(), positionData.size(),
+						schemi_MPI_SIZE, parallelism.root,
 								static_cast<int>(MPIHandler::MPITags::GoncharovPosition),
 								MPI_COMM_WORLD);
-						MPI_Send(weights_arr.data(), 2, schemi_MPI_SCALAR,
-								parallelism.root,
+						MPI_Send(weights_arr.data(), weights_arr.size(),
+						schemi_MPI_SCALAR, parallelism.root,
 								static_cast<int>(MPIHandler::MPITags::GoncharovWeights),
 								MPI_COMM_WORLD);
 						MPI_Send(velocity_arr.data(), vector::vsize,
@@ -142,12 +142,14 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 				{
 					if (notRoot(std::get<0>(nodeParticleLocated)))
 					{
-						MPI_Recv(positionData.data(), 2, schemi_MPI_SIZE,
+						MPI_Recv(positionData.data(), positionData.size(),
+						schemi_MPI_SIZE,
 								static_cast<int>(std::get<0>(
 										nodeParticleLocated)),
 								static_cast<int>(MPIHandler::MPITags::GoncharovPosition),
 								MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
-						MPI_Recv(weights_arr.data(), 2, schemi_MPI_SCALAR,
+						MPI_Recv(weights_arr.data(), weights_arr.size(),
+						schemi_MPI_SCALAR,
 								static_cast<int>(std::get<0>(
 										nodeParticleLocated)),
 								static_cast<int>(MPIHandler::MPITags::GoncharovWeights),
@@ -169,10 +171,10 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 
 					std::string substance1Name, substance2Name;
 					int pertType;
-					scalar eta_0, lambda, rad;
+					scalar eta_0, lambda;
 
 					inputFile >> substance1Name >> substance2Name >> pertType
-							>> eta_0 >> lambda >> rad;
+							>> eta_0 >> lambda;
 
 					/*Read turbulent parameters.*/
 					scalar CmuIn, C0In, C2In, C3In, Ca1In, Cb1In;
@@ -214,8 +216,8 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 							typeOfInitialisationCriterion, positionVector_prt,
 							vector(velocity_arr[0], velocity_arr[1],
 									velocity_arr[2]), substance1, substance2,
-							pertType, eta_0, lambda, rad, CmuIn, C0In, C2In,
-							C3In, Ca1In, Cb1In);
+							pertType, eta_0, lambda, CmuIn, C0In, C2In, C3In,
+							Ca1In, Cb1In);
 
 					insertCaption(prt);
 				}
@@ -270,12 +272,12 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 
 					if (notRoot(std::get<0>(nodeParticleLocated)))
 					{
-						MPI_Send(positionData.data(), 2, schemi_MPI_SIZE,
-								parallelism.root,
+						MPI_Send(positionData.data(), positionData.size(),
+						schemi_MPI_SIZE, parallelism.root,
 								static_cast<int>(MPIHandler::MPITags::GoncharovPosition),
 								MPI_COMM_WORLD);
-						MPI_Send(weights_arr.data(), 2, schemi_MPI_SCALAR,
-								parallelism.root,
+						MPI_Send(weights_arr.data(), weights_arr.size(),
+						schemi_MPI_SCALAR, parallelism.root,
 								static_cast<int>(MPIHandler::MPITags::GoncharovWeights),
 								MPI_COMM_WORLD);
 					}
@@ -285,12 +287,14 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 				{
 					if (notRoot(std::get<0>(nodeParticleLocated)))
 					{
-						MPI_Recv(positionData.data(), 2, schemi_MPI_SIZE,
+						MPI_Recv(positionData.data(), positionData.size(),
+						schemi_MPI_SIZE,
 								static_cast<int>(std::get<0>(
 										nodeParticleLocated)),
 								static_cast<int>(MPIHandler::MPITags::GoncharovPosition),
 								MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
-						MPI_Recv(weights_arr.data(), 2, schemi_MPI_SCALAR,
+						MPI_Recv(weights_arr.data(), weights_arr.size(),
+						schemi_MPI_SCALAR,
 								static_cast<int>(std::get<0>(
 										nodeParticleLocated)),
 								static_cast<int>(MPIHandler::MPITags::GoncharovWeights),
@@ -306,12 +310,12 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 
 					std::string substance1Name, substance2Name;
 					int pertType;
-					scalar eta_0, lambda, rad;
+					scalar eta_0, lambda;
 
 					inputFile >> skipBuffer >> skipBuffer >> skipBuffer;
 
 					inputFile >> substance1Name >> substance2Name >> pertType
-							>> eta_0 >> lambda >> rad;
+							>> eta_0 >> lambda;
 
 					auto readData = dataStream(prt, readDataPoint);
 
@@ -386,7 +390,7 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 					particlesList[prt] = BHRGoncharovTracerModel(Ck, Ceps, Cb,
 							typeOfInitialisationCriterion, positionVector_prt,
 							inPosition1, inVelocity, inStep, substance1,
-							substance2, pertType, eta_0, lambda, rad, etaCur,
+							substance2, pertType, eta_0, lambda, etaCur,
 							eta1Cur, eta2Cur, rho1Cur, rho2Cur, k0Cur, eps0Cur,
 							b0Cur, a0Cur, timestepOld,
 							interfaceStatus(curStatus), CmuIn, C0In, C2In, C3In,
@@ -480,10 +484,10 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 
 				std::string substance1Name, substance2Name;
 				int pertType;
-				scalar eta_0, lambda, rad;
+				scalar eta_0, lambda;
 
 				inputFile >> substance1Name >> substance2Name >> pertType
-						>> eta_0 >> lambda >> rad;
+						>> eta_0 >> lambda;
 
 				/*Read turbulent parameters.*/
 				scalar CmuIn, C0In, C2In, C3In, Ca1In, Cb1In;
@@ -523,7 +527,7 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 				particlesList[prt] = BHRGoncharovTracerModel(Ck, Ceps, Cb,
 						typeOfInitialisationCriterion, positionVector_prt,
 						velocity_prt, substance1, substance2, pertType, eta_0,
-						lambda, rad, CmuIn, C0In, C2In, C3In, Ca1In, Cb1In);
+						lambda, CmuIn, C0In, C2In, C3In, Ca1In, Cb1In);
 
 				insertCaption(prt);
 			}
@@ -531,7 +535,7 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 			{
 				std::string substance1Name, substance2Name;
 				int pertType;
-				scalar eta_0, lambda, rad;
+				scalar eta_0, lambda;
 
 				scalar Ck(-1.2), Ceps(-2.3), Cb(-3.4);
 
@@ -540,7 +544,7 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 				inputFile >> skipBuffer >> skipBuffer >> skipBuffer;
 
 				inputFile >> substance1Name >> substance2Name >> pertType
-						>> eta_0 >> lambda >> rad;
+						>> eta_0 >> lambda;
 
 				auto readData = dataStream(prt, readDataPoint);
 
@@ -633,7 +637,7 @@ schemi::instabilityParticlesHandler::instabilityParticlesHandler(
 				particlesList[prt] = BHRGoncharovTracerModel(Ck, Ceps, Cb,
 						typeOfInitialisationCriterion, positionVector_prt,
 						inPosition1, inVelocity, inStep, substance1, substance2,
-						pertType, eta_0, lambda, rad, etaCur, eta1Cur, eta2Cur,
+						pertType, eta_0, lambda, etaCur, eta1Cur, eta2Cur,
 						rho1Cur, rho2Cur, k0Cur, eps0Cur, b0Cur, a0Cur,
 						timestepOld, interfaceStatus(curStatus), CmuIn, C0In,
 						C2In, C3In, Ca1In, Cb1In);
@@ -970,8 +974,8 @@ void schemi::instabilityParticlesHandler::locateParticleNode(
 	if (parallelism.isRoot())
 		nodesParticleLocation.reset(new bool[parallelism.mpi_size]);
 
-	MPI_Gather(isPositionMy.data(), 1, MPI_C_BOOL, nodesParticleLocation.get(),
-			1,
+	MPI_Gather(isPositionMy.data(), isPositionMy.size(), MPI_C_BOOL,
+			nodesParticleLocation.get(), isPositionMy.size(),
 			MPI_C_BOOL, parallelism.root, MPI_COMM_WORLD);
 
 	if (parallelism.isRoot())
@@ -995,7 +999,8 @@ void schemi::instabilityParticlesHandler::locateParticleNode(
 				std::get<0>(nodeParticleLocated);
 	}
 
-	MPI_Bcast(nodeParticleLocated.data(), 1, schemi_MPI_SIZE, parallelism.root,
+	MPI_Bcast(nodeParticleLocated.data(), nodeParticleLocated.size(),
+	schemi_MPI_SIZE, parallelism.root,
 	MPI_COMM_WORLD);
 #endif
 }
@@ -1601,7 +1606,8 @@ void schemi::instabilityParticlesHandler::searchDensity(const std::size_t sub,
 
 schemi::volumeField<schemi::scalar> schemi::instabilityParticlesHandler::formProfile(
 		const std::array<std::size_t, 2> & substancesIndex,
-		const vector & tracerPosition, const scalar radiusOfInfluence,
+		const std::size_t tracerParticleIndex,
+		const volumeField<std::size_t> & cellNearestParticle,
 		const concentrationsPack<cubicCell> & concentrations,
 		const boundaryConditionValue & bnc) const
 {
@@ -1622,8 +1628,7 @@ schemi::volumeField<schemi::scalar> schemi::instabilityParticlesHandler::formPro
 			continue;
 		}
 
-		const auto & cellR = meshRef.cells()[i].rC();
-		if ((tracerPosition - cellR).mag() > radiusOfInfluence)
+		if (tracerParticleIndex != cellNearestParticle.cval()[i])
 		{
 			turbProfileFunction.val()[i] = 0;
 			continue;
@@ -1770,9 +1775,9 @@ void schemi::instabilityParticlesHandler::timeIntegration(
 			std::get<0>(nodeParticleLocatedOld) = std::get<positionType::rank>(
 					particlePosition[prt]);
 
-		MPI_Bcast(nodeParticleLocatedOld.data(), 1, schemi_MPI_SIZE,
-				parallelism.root,
-				MPI_COMM_WORLD);
+		MPI_Bcast(nodeParticleLocatedOld.data(), nodeParticleLocatedOld.size(),
+		schemi_MPI_SIZE, parallelism.root,
+		MPI_COMM_WORLD);
 
 		if (parallelism.isRoot()
 				|| (parallelism.mpi_rank == std::get<0>(nodeParticleLocatedOld)))
@@ -1801,19 +1806,22 @@ void schemi::instabilityParticlesHandler::timeIntegration(
 
 			if (notRoot(std::get<0>(nodeParticleLocatedOld)))
 			{
-				MPI_Send(interfStatus_arr.data(), 1, MPI_INT,
-						static_cast<int>(std::get<0>(nodeParticleLocatedOld)),
+				MPI_Send(interfStatus_arr.data(), interfStatus_arr.size(),
+				MPI_INT, static_cast<int>(std::get<0>(nodeParticleLocatedOld)),
 						static_cast<int>(MPIHandler::MPITags::GoncharovInterfaceStatus),
 						MPI_COMM_WORLD);
-				MPI_Send(partLocOld_arr.data(), 2, schemi_MPI_SIZE,
+				MPI_Send(partLocOld_arr.data(), partLocOld_arr.size(),
+				schemi_MPI_SIZE,
 						static_cast<int>(std::get<0>(nodeParticleLocatedOld)),
 						static_cast<int>(MPIHandler::MPITags::GoncharovPosition),
 						MPI_COMM_WORLD);
-				MPI_Send(substances_arr.data(), 2, schemi_MPI_SIZE,
+				MPI_Send(substances_arr.data(), substances_arr.size(),
+				schemi_MPI_SIZE,
 						static_cast<int>(std::get<0>(nodeParticleLocatedOld)),
 						static_cast<int>(MPIHandler::MPITags::GoncharovSubstances),
 						MPI_COMM_WORLD);
-				MPI_Send(weightsOld_arr.data(), 2, schemi_MPI_SCALAR,
+				MPI_Send(weightsOld_arr.data(), weightsOld_arr.size(),
+				schemi_MPI_SCALAR,
 						static_cast<int>(std::get<0>(nodeParticleLocatedOld)),
 						static_cast<int>(MPIHandler::MPITags::GoncharovWeights),
 						MPI_COMM_WORLD);
@@ -1824,19 +1832,20 @@ void schemi::instabilityParticlesHandler::timeIntegration(
 		{
 			if (notRoot(std::get<0>(nodeParticleLocatedOld)))
 			{
-				MPI_Recv(interfStatus_arr.data(), 1, MPI_INT, parallelism.root,
+				MPI_Recv(interfStatus_arr.data(), interfStatus_arr.size(),
+				MPI_INT, parallelism.root,
 						static_cast<int>(MPIHandler::MPITags::GoncharovInterfaceStatus),
 						MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
-				MPI_Recv(partLocOld_arr.data(), 2, schemi_MPI_SIZE,
-						parallelism.root,
+				MPI_Recv(partLocOld_arr.data(), partLocOld_arr.size(),
+				schemi_MPI_SIZE, parallelism.root,
 						static_cast<int>(MPIHandler::MPITags::GoncharovPosition),
 						MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
-				MPI_Recv(substances_arr.data(), 2, schemi_MPI_SIZE,
-						parallelism.root,
+				MPI_Recv(substances_arr.data(), substances_arr.size(),
+				schemi_MPI_SIZE, parallelism.root,
 						static_cast<int>(MPIHandler::MPITags::GoncharovSubstances),
 						MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
-				MPI_Recv(weightsOld_arr.data(), 2, schemi_MPI_SCALAR,
-						parallelism.root,
+				MPI_Recv(weightsOld_arr.data(), weightsOld_arr.size(),
+				schemi_MPI_SCALAR, parallelism.root,
 						static_cast<int>(MPIHandler::MPITags::GoncharovWeights),
 						MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
 			}
@@ -1902,14 +1911,15 @@ void schemi::instabilityParticlesHandler::timeIntegration(
 						parallelism.root,
 						static_cast<int>(MPIHandler::MPITags::GoncharovGradRho),
 						MPI_COMM_WORLD);
-				MPI_Send(rho_arr.data(), 3, schemi_MPI_SCALAR, parallelism.root,
+				MPI_Send(rho_arr.data(), rho_arr.size(), schemi_MPI_SCALAR,
+						parallelism.root,
 						static_cast<int>(MPIHandler::MPITags::GoncharovRho),
 						MPI_COMM_WORLD);
 				MPI_Send(gradP_arr.data(), vector::vsize, schemi_MPI_SCALAR,
 						parallelism.root,
 						static_cast<int>(MPIHandler::MPITags::GoncharovGradP),
 						MPI_COMM_WORLD);
-				MPI_Send(divU_arr.data(), 1, schemi_MPI_SCALAR,
+				MPI_Send(divU_arr.data(), divU_arr.size(), schemi_MPI_SCALAR,
 						parallelism.root,
 						static_cast<int>(MPIHandler::MPITags::GoncharovDivU),
 						MPI_COMM_WORLD);
@@ -1934,7 +1944,7 @@ void schemi::instabilityParticlesHandler::timeIntegration(
 						static_cast<int>(std::get<0>(nodeParticleLocatedOld)),
 						static_cast<int>(MPIHandler::MPITags::GoncharovGradRho),
 						MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
-				MPI_Recv(rho_arr.data(), 3, schemi_MPI_SCALAR,
+				MPI_Recv(rho_arr.data(), rho_arr.size(), schemi_MPI_SCALAR,
 						static_cast<int>(std::get<0>(nodeParticleLocatedOld)),
 						static_cast<int>(MPIHandler::MPITags::GoncharovRho),
 						MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
@@ -1942,7 +1952,7 @@ void schemi::instabilityParticlesHandler::timeIntegration(
 						static_cast<int>(std::get<0>(nodeParticleLocatedOld)),
 						static_cast<int>(MPIHandler::MPITags::GoncharovGradP),
 						MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
-				MPI_Recv(divU_arr.data(), 1, schemi_MPI_SCALAR,
+				MPI_Recv(divU_arr.data(), divU_arr.size(), schemi_MPI_SCALAR,
 						static_cast<int>(std::get<0>(nodeParticleLocatedOld)),
 						static_cast<int>(MPIHandler::MPITags::GoncharovDivU),
 						MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
@@ -2014,12 +2024,12 @@ void schemi::instabilityParticlesHandler::timeIntegration(
 
 			if (notRoot(std::get<0>(nodeParticleLocatedNew)))
 			{
-				MPI_Send(newPositionData.data(), 2, schemi_MPI_SIZE,
-						parallelism.root,
+				MPI_Send(newPositionData.data(), newPositionData.size(),
+				schemi_MPI_SIZE, parallelism.root,
 						static_cast<int>(MPIHandler::MPITags::GoncharovPosition),
 						MPI_COMM_WORLD);
-				MPI_Send(newWeights_arr.data(), 2, schemi_MPI_SCALAR,
-						parallelism.root,
+				MPI_Send(newWeights_arr.data(), newWeights_arr.size(),
+				schemi_MPI_SCALAR, parallelism.root,
 						static_cast<int>(MPIHandler::MPITags::GoncharovWeights),
 						MPI_COMM_WORLD);
 			}
@@ -2029,11 +2039,13 @@ void schemi::instabilityParticlesHandler::timeIntegration(
 		{
 			if (notRoot(std::get<0>(nodeParticleLocatedNew)))
 			{
-				MPI_Recv(newPositionData.data(), 2, schemi_MPI_SIZE,
+				MPI_Recv(newPositionData.data(), newPositionData.size(),
+				schemi_MPI_SIZE,
 						static_cast<int>(std::get<0>(nodeParticleLocatedNew)),
 						static_cast<int>(MPIHandler::MPITags::GoncharovPosition),
 						MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
-				MPI_Recv(newWeights_arr.data(), 2, schemi_MPI_SCALAR,
+				MPI_Recv(newWeights_arr.data(), newWeights_arr.size(),
+				schemi_MPI_SCALAR,
 						static_cast<int>(std::get<0>(nodeParticleLocatedNew)),
 						static_cast<int>(MPIHandler::MPITags::GoncharovWeights),
 						MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
@@ -2201,11 +2213,13 @@ void schemi::instabilityParticlesHandler::checkTransitionToTurbulenceModel(
 
 				if (notRoot(std::get<0>(nodeParticleLocated)))
 				{
-					MPI_Send(partLoc_arr.data(), 2, schemi_MPI_SIZE,
+					MPI_Send(partLoc_arr.data(), partLoc_arr.size(),
+					schemi_MPI_SIZE,
 							static_cast<int>(std::get<0>(nodeParticleLocated)),
 							static_cast<int>(MPIHandler::MPITags::GoncharovPosition),
 							MPI_COMM_WORLD);
-					MPI_Send(weights_arr.data(), 2, schemi_MPI_SCALAR,
+					MPI_Send(weights_arr.data(), weights_arr.size(),
+					schemi_MPI_SCALAR,
 							static_cast<int>(std::get<0>(nodeParticleLocated)),
 							static_cast<int>(MPIHandler::MPITags::GoncharovWeights),
 							MPI_COMM_WORLD);
@@ -2216,12 +2230,12 @@ void schemi::instabilityParticlesHandler::checkTransitionToTurbulenceModel(
 			{
 				if (notRoot(std::get<0>(nodeParticleLocated)))
 				{
-					MPI_Recv(partLoc_arr.data(), 2, schemi_MPI_SIZE,
-							parallelism.root,
+					MPI_Recv(partLoc_arr.data(), partLoc_arr.size(),
+					schemi_MPI_SIZE, parallelism.root,
 							static_cast<int>(MPIHandler::MPITags::GoncharovPosition),
 							MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
-					MPI_Recv(weights_arr.data(), 2, schemi_MPI_SCALAR,
-							parallelism.root,
+					MPI_Recv(weights_arr.data(), weights_arr.size(),
+					schemi_MPI_SCALAR, parallelism.root,
 							static_cast<int>(MPIHandler::MPITags::GoncharovWeights),
 							MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
 				}
@@ -2253,8 +2267,8 @@ void schemi::instabilityParticlesHandler::checkTransitionToTurbulenceModel(
 				}
 
 				if (notRoot(std::get<0>(nodeParticleLocated)))
-					MPI_Send(nodeData.data(), 10, schemi_MPI_SCALAR,
-							parallelism.root,
+					MPI_Send(nodeData.data(), nodeData.size(),
+					schemi_MPI_SCALAR, parallelism.root,
 							static_cast<int>(MPIHandler::MPITags::GoncharovViscosityAndRadiuses),
 							MPI_COMM_WORLD);
 			}
@@ -2262,7 +2276,8 @@ void schemi::instabilityParticlesHandler::checkTransitionToTurbulenceModel(
 			if (parallelism.isRoot())
 			{
 				if (notRoot(std::get<0>(nodeParticleLocated)))
-					MPI_Recv(nodeData.data(), 10, schemi_MPI_SCALAR,
+					MPI_Recv(nodeData.data(), nodeData.size(),
+					schemi_MPI_SCALAR,
 							static_cast<int>(std::get<0>(nodeParticleLocated)),
 							static_cast<int>(MPIHandler::MPITags::GoncharovViscosityAndRadiuses),
 							MPI_COMM_WORLD, MPI_STATUSES_IGNORE);
@@ -2288,6 +2303,61 @@ void schemi::instabilityParticlesHandler::checkTransitionToTurbulenceModel(
 			}
 		}
 
+		bool isAnyParticleActivated { false };
+		if (parallelism.isRoot())
+			for (std::size_t prt = 0; prt < particlesList.size(); ++prt)
+				if (particleStatus[prt]
+						== initialisationStatus::initialisedButNotApplied)
+					isAnyParticleActivated = true;
+
+		MPI_Bcast(&isAnyParticleActivated, 1, MPI_C_BOOL, parallelism.root,
+		MPI_COMM_WORLD);
+
+		volumeField<std::size_t> nearestPartInd(meshRef);
+		if (!isAnyParticleActivated)
+			return;
+		else
+		{
+			const auto vectorPosData = vector::vsize * listSize;
+			std::vector<MPIHandler::mpi_scalar> particlesPositionsCast(
+					vectorPosData);
+			if (parallelism.isRoot())
+				for (std::size_t prt = 0; prt < listSize; ++prt)
+				{
+					const auto & particlePos = particlesList[prt].getPosition();
+					particlesPositionsCast[prt * vector::vsize] =
+							particlePos()[0];
+					particlesPositionsCast[prt * vector::vsize + 1] =
+							particlePos()[1];
+					particlesPositionsCast[prt * vector::vsize + 2] =
+							particlePos()[2];
+				}
+
+			MPI_Bcast(particlesPositionsCast.data(), vectorPosData,
+			schemi_MPI_SCALAR, parallelism.root,
+			MPI_COMM_WORLD);
+
+			for (std::size_t i = 0; i < nearestPartInd.size(); ++i)
+			{
+				const auto & cellR = meshRef.cells()[i].rC();
+
+				std::pair<scalar, std::size_t> minDist { 1E15, 0 };
+
+				for (std::size_t prt = 0; prt < listSize; ++prt)
+				{
+					const auto particlePos = vector(
+							particlesPositionsCast[prt * vector::vsize],
+							particlesPositionsCast[prt * vector::vsize + 1],
+							particlesPositionsCast[prt * vector::vsize + 2]);
+					const auto delta = (cellR - particlePos).mag();
+					if (minDist.first > delta)
+						minDist = { delta, prt };
+				}
+
+				nearestPartInd.val()[i] = minDist.second;
+			}
+		}
+
 		for (std::size_t prt = 0; prt < listSize; ++prt)
 		{
 			std::array<int, 1> partStatusCast;
@@ -2296,15 +2366,15 @@ void schemi::instabilityParticlesHandler::checkTransitionToTurbulenceModel(
 				std::get<0>(partStatusCast) =
 						static_cast<int>(particleStatus[prt]);
 
-			MPI_Bcast(partStatusCast.data(), 1, MPI_INT, parallelism.root,
-			MPI_COMM_WORLD);
+			MPI_Bcast(partStatusCast.data(), partStatusCast.size(), MPI_INT,
+					parallelism.root,
+					MPI_COMM_WORLD);
 
 			const initialisationStatus partStatus { std::get<0>(partStatusCast) };
 
 			if (partStatus == initialisationStatus::initialisedButNotApplied)
 			{
 				std::array<std::size_t, 2> substIndexes;
-				std::array<MPIHandler::mpi_scalar, 4> interfPos;
 				std::array<MPIHandler::mpi_scalar, 6> turbInitData;
 
 				if (parallelism.isRoot())
@@ -2312,11 +2382,6 @@ void schemi::instabilityParticlesHandler::checkTransitionToTurbulenceModel(
 					const auto & particle_prt = particlesList[prt];
 
 					substIndexes = particle_prt.substances();
-
-					interfPos = { std::get<0>(particle_prt.getPosition()()),
-							std::get<1>(particle_prt.getPosition()()), std::get<
-									2>(particle_prt.getPosition()()),
-							particle_prt.getRadiusOfInfluence() };
 
 					turbInitData = { particle_prt.getk0(),
 							particle_prt.geteps0(), std::get<0>(
@@ -2326,20 +2391,15 @@ void schemi::instabilityParticlesHandler::checkTransitionToTurbulenceModel(
 							particle_prt.getb0() };
 				}
 
-				MPI_Bcast(substIndexes.data(), 2, schemi_MPI_SIZE,
-						parallelism.root,
-						MPI_COMM_WORLD);
-				MPI_Bcast(interfPos.data(), 4, schemi_MPI_SCALAR,
-						parallelism.root,
-						MPI_COMM_WORLD);
-				MPI_Bcast(turbInitData.data(), 6, schemi_MPI_SCALAR,
-						parallelism.root,
-						MPI_COMM_WORLD);
+				MPI_Bcast(substIndexes.data(), substIndexes.size(),
+				schemi_MPI_SIZE, parallelism.root,
+				MPI_COMM_WORLD);
+				MPI_Bcast(turbInitData.data(), turbInitData.size(),
+				schemi_MPI_SCALAR, parallelism.root,
+				MPI_COMM_WORLD);
 
-				const auto profile = formProfile(substIndexes,
-						vector(std::get<0>(interfPos), std::get<1>(interfPos),
-								std::get<2>(interfPos)), std::get<3>(interfPos),
-						concentrations, boundVal);
+				const auto profile = formProfile(substIndexes, prt,
+						nearestPartInd, concentrations, boundVal);
 
 				const auto k0 = std::get<0>(turbInitData);
 				const auto eps0 = std::get<1>(turbInitData);
@@ -2391,16 +2451,41 @@ void schemi::instabilityParticlesHandler::checkTransitionToTurbulenceModel(
 			}
 		}
 
+		bool isAnyParticleActivated { false };
+		for (std::size_t prt = 0; prt < particlesList.size(); ++prt)
+			if (particleStatus[prt]
+					== initialisationStatus::initialisedButNotApplied)
+				isAnyParticleActivated = true;
+
+		volumeField<std::size_t> nearestPartInd(meshRef);
+		if (!isAnyParticleActivated)
+			return;
+		else
+			for (std::size_t i = 0; i < nearestPartInd.size(); ++i)
+			{
+				const auto & cellR = meshRef.cells()[i].rC();
+
+				std::pair<scalar, std::size_t> minDist { 1E15, 0 };
+
+				for (std::size_t prt = 0; prt < particlesList.size(); ++prt)
+				{
+					const auto & particlePos = particlesList[prt].getPosition();
+					const auto delta = (cellR - particlePos).mag();
+					if (minDist.first > delta)
+						minDist = { delta, prt };
+				}
+
+				nearestPartInd.val()[i] = minDist.second;
+			}
+
 		for (std::size_t prt = 0; prt < particlesList.size(); ++prt)
 			if (particleStatus[prt]
 					== initialisationStatus::initialisedButNotApplied)
 			{
 				const auto & particle_prt = particlesList[prt];
 
-				const auto profile = formProfile(particle_prt.substances(),
-						particle_prt.getPosition(),
-						particle_prt.getRadiusOfInfluence(), concentrations,
-						boundVal);
+				const auto profile = formProfile(particle_prt.substances(), prt,
+						nearestPartInd, concentrations, boundVal);
 
 				for (std::size_t i = 0; i < profile.size(); ++i)
 				{
@@ -2430,88 +2515,106 @@ schemi::volumeField<schemi::scalar> schemi::instabilityParticlesHandler::generat
 		return generationFlag;
 	}
 
-	constexpr static scalar purityParameterExpanded = 1
-			- (1 - purityParameter) * 0.1;
+	constexpr static scalar purityParameterExpanded = (1 - purityParameter)
+			* 0.1;
 
 #ifdef MPI_VERSION
-	for (std::size_t prt = 0; prt < listSize; ++prt)
-	{
-		std::array<int, 1> partStatusCast;
-		std::array<std::size_t, 2> substancesCast;
-		std::array<MPIHandler::mpi_scalar, 4> positionCast;
-
-		if (parallelism.isRoot())
+	std::vector<MPIHandler::mpi_scalar> particlesPositionsCast(
+			vector::vsize * listSize);
+	if (parallelism.isRoot())
+		for (std::size_t prt = 0; prt < listSize; ++prt)
 		{
-			std::get<0>(partStatusCast) = static_cast<int>(particleStatus[prt]);
-			substancesCast = particlesList[prt].substances();
-			const auto & interfPos = particlesList[prt].getPosition();
-			positionCast = { std::get<0>(interfPos()), std::get<1>(interfPos()),
-					std::get<2>(interfPos()),
-					particlesList[prt].getRadiusOfInfluence() };
+			const auto & particlePos = particlesList[prt].getPosition();
+			particlesPositionsCast[prt * vector::vsize] = particlePos()[0];
+			particlesPositionsCast[prt * vector::vsize + 1] = particlePos()[1];
+			particlesPositionsCast[prt * vector::vsize + 2] = particlePos()[2];
 		}
 
-		MPI_Bcast(partStatusCast.data(), 1, MPI_INT, parallelism.root,
-		MPI_COMM_WORLD);
+	MPI_Bcast(particlesPositionsCast.data(), particlesPositionsCast.size(),
+	schemi_MPI_SCALAR, parallelism.root,
+	MPI_COMM_WORLD);
 
-		const initialisationStatus partStatus { std::get<0>(partStatusCast) };
+	std::vector<int> partStatusCast(listSize);
+	if (parallelism.isRoot())
+		for (std::size_t prt = 0; prt < listSize; ++prt)
+			partStatusCast[prt] = static_cast<int>(particleStatus[prt]);
 
-		if (partStatus == initialisationStatus::initialisedAndApplied)
+	MPI_Bcast(partStatusCast.data(), partStatusCast.size(), MPI_INT,
+			parallelism.root,
+			MPI_COMM_WORLD);
+
+	std::vector<std::size_t> subIndexCast(2 * listSize);
+	if (parallelism.isRoot())
+		for (std::size_t prt = 0; prt < listSize; ++prt)
 		{
-			MPI_Bcast(substancesCast.data(), 2, schemi_MPI_SIZE,
-					parallelism.root,
-					MPI_COMM_WORLD);
-			MPI_Bcast(positionCast.data(), 4, schemi_MPI_SCALAR,
-					parallelism.root,
-					MPI_COMM_WORLD);
+			const auto & mixSubs = particlesList[prt].substances();
+			subIndexCast[prt * 2] = mixSubs[0];
+			subIndexCast[prt * 2 + 1] = mixSubs[1];
+		}
 
-			const auto & mixSubs = substancesCast;
-			const auto interfacePosition = vector(std::get<0>(positionCast),
-					std::get<1>(positionCast), std::get<2>(positionCast));
-			const scalar radiusOfInfluence = std::get<3>(positionCast);
+	MPI_Bcast(subIndexCast.data(), subIndexCast.size(), schemi_MPI_SIZE,
+			parallelism.root,
+			MPI_COMM_WORLD);
 
-			for (std::size_t i = 0; i < concentrations.v[0].size(); ++i)
-			{
-				const auto x1 =
-						concentrations.v[std::get<0>(mixSubs) + 1].cval()[i]
-								/ concentrations.v[0].cval()[i];
-				const auto x2 =
-						concentrations.v[std::get<1>(mixSubs) + 1].cval()[i]
-								/ concentrations.v[0].cval()[i];
+	for (std::size_t i = 0; i < generationFlag.size(); ++i)
+	{
+		const auto & cellR = meshRef.cells()[i].rC();
 
-				const auto deltaR = meshRef.cells()[i].rC() - interfacePosition;
+		std::pair<scalar, std::size_t> minDist { 1E15, 0 };
 
-				if ((x1 <= purityParameterExpanded)
-						&& (x2 <= purityParameterExpanded)
-						&& (deltaR.mag() < radiusOfInfluence))
-					generationFlag.val()[i] = 1;
-			}
+		for (std::size_t prt = 0; prt < listSize; ++prt)
+		{
+			const auto particlePos = vector(
+					particlesPositionsCast[prt * vector::vsize],
+					particlesPositionsCast[prt * vector::vsize + 1],
+					particlesPositionsCast[prt * vector::vsize + 2]);
+			const auto delta = (cellR - particlePos).mag();
+			if (minDist.first > delta)
+				minDist = { delta, prt };
+		}
+
+		const auto prt = minDist.second;
+		if (static_cast<initialisationStatus>(partStatusCast[prt])
+				== initialisationStatus::initialisedAndApplied)
+		{
+			const std::array<std::size_t, 2> mixSubs { subIndexCast[prt * 2],
+					subIndexCast[prt * 2 + 1] };
+			const auto x1 = concentrations.v[std::get<0>(mixSubs) + 1].cval()[i]
+					/ concentrations.v[0].cval()[i];
+			const auto x2 = concentrations.v[std::get<1>(mixSubs) + 1].cval()[i]
+					/ concentrations.v[0].cval()[i];
+			if ((x1 * x2) >= purityParameterExpanded)
+				generationFlag.val()[i] = 1;
 		}
 	}
 #else
-	for (std::size_t prt = 0; prt < particlesList.size(); ++prt)
+	for (std::size_t i = 0; i < generationFlag.size(); ++i)
+	{
+		const auto & cellR = meshRef.cells()[i].rC();
+
+		std::pair<scalar, std::size_t> minDist { 1E15, 0 };
+
+		for (std::size_t prt = 0; prt < particlesList.size(); ++prt)
+		{
+			const auto & particlePos = particlesList[prt].getPosition();
+			const auto delta = (cellR - particlePos).mag();
+			if (minDist.first > delta)
+				minDist = { delta, prt };
+		}
+
+		const auto prt = minDist.second;
+
 		if (particleStatus[prt] == initialisationStatus::initialisedAndApplied)
 		{
 			const auto & mixSubs = particlesList[prt].substances();
-			const auto & interfacePosition = particlesList[prt].getPosition();
-
-			for (std::size_t i = 0; i < concentrations.v[0].size(); ++i)
-			{
-				const auto x1 =
-						concentrations.v[std::get<0>(mixSubs) + 1].cval()[i]
-								/ concentrations.v[0].cval()[i];
-				const auto x2 =
-						concentrations.v[std::get<1>(mixSubs) + 1].cval()[i]
-								/ concentrations.v[0].cval()[i];
-
-				const auto deltaR = meshRef.cells()[i].rC() - interfacePosition;
-
-				if ((x1 <= purityParameterExpanded)
-						&& (x2 <= purityParameterExpanded)
-						&& (deltaR.mag()
-								< particlesList[prt].getRadiusOfInfluence()))
-					generationFlag.val()[i] = 1;
-			}
+			const auto x1 = concentrations.v[std::get<0>(mixSubs) + 1].cval()[i]
+					/ concentrations.v[0].cval()[i];
+			const auto x2 = concentrations.v[std::get<1>(mixSubs) + 1].cval()[i]
+					/ concentrations.v[0].cval()[i];
+			if ((x1 * x2) >= purityParameterExpanded)
+				generationFlag.val()[i] = 1;
 		}
+	}
 #endif
 
 	return generationFlag;

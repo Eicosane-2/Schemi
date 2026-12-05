@@ -30,7 +30,6 @@ class GoncharovTracerModel: public tracerParticle
 	int c { 0 };
 	scalar eta_0 { 0 };
 	scalar lambda { 1E15 }, k { 0 };
-	scalar radiusOfIfluence { 1E15 };
 
 	/*Calculated data*/
 	scalar eta { 0 }, eta_1 { 0 }, eta_2 { 0 };
@@ -81,15 +80,13 @@ public:
 			const scalar CbIn, const std::string & initCheckMethod,
 			const vector & inPos, const vector & inVelocity,
 			const std::size_t sub1, const std::size_t sub2, const int pertType,
-			const scalar eta0In, const scalar lambdaIn,
-			const scalar radiusOfIfluenceIn);
+			const scalar eta0In, const scalar lambdaIn);
 	GoncharovTracerModel(const scalar CkIn, const scalar CepsIn,
 			const scalar CbIn, const std::string & initCheckMethod,
 			const vector & inPos, const vector & inPos1,
 			const std::array<vector, 4> & inVelocity, const std::size_t inStep,
 			const std::size_t sub1, const std::size_t sub2, const int pertType,
-			const scalar eta0In, const scalar lambdaIn,
-			const scalar radiusOfIfluenceIn, const scalar etaCur,
+			const scalar eta0In, const scalar lambdaIn, const scalar etaCur,
 			const scalar eta1Cur, const scalar eta2Cur, const scalar rho1Cur,
 			const scalar rho2Cur, const scalar k0Cur, const scalar eps0Cur,
 			const scalar b0Cur, const vector & a0Cur, const scalar timeStepOld,
@@ -99,10 +96,6 @@ public:
 	const std::array<std::size_t, 2>& substances() const noexcept
 	{
 		return s12;
-	}
-	scalar getRadiusOfInfluence() const noexcept
-	{
-		return radiusOfIfluence;
 	}
 	scalar getEta() const noexcept
 	{
