@@ -39,12 +39,8 @@ schemi::volumeField<schemi::vector> schemi::TVDLimiter(
 
 			const vector deltaVectorNorm(deltaVector / deltaVectorMag);
 
-			for (std::size_t j = 0; j < vector::vsize; ++j)
-			{
-				neighbourGradientsOfSurfaces[cx].wr()[j] =
-						(value.cval()[cellIndex] - value.cval()[i])
-								/ deltaVectorMag * deltaVectorNorm()[j];
-			}
+			neighbourGradientsOfSurfaces[cx] = (value.cval()[cellIndex]
+					- value.cval()[i]) / deltaVectorMag * deltaVectorNorm;
 		}
 
 		if (mesh_.neighboursOfCells()[i].size()
@@ -79,17 +75,9 @@ schemi::volumeField<schemi::vector> schemi::TVDLimiter(
 									value.boundCond()[surfaceIndex], i,
 									surfaceIndex, compt);
 
-					neighbourGradientsOfSurfaces.emplace_back(
-							vector(
-									(boundaryCellValue - value.cval()[i])
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									(boundaryCellValue - value.cval()[i])
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									(boundaryCellValue - value.cval()[i])
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm())));
+					neighbourGradientsOfSurfaces.push_back(
+							(boundaryCellValue - value.cval()[i])
+									/ deltaVectorMag * deltaVectorNorm);
 				}
 			}
 		}
@@ -156,18 +144,8 @@ schemi::volumeField<schemi::tensor> schemi::TVDLimiter(
 
 			const vector deltaVectorNorm(deltaVector / deltaVectorMag);
 
-			for (std::size_t j = 0; j < vector::vsize; ++j)
-			{
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j] = std::get<0>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j + 1] = std::get<1>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j + 2] = std::get<2>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-			}
+			neighbourGradientsOfSurfaces[cx] = (value.cval()[cellIndex]
+					- value.cval()[i]) / deltaVectorMag * deltaVectorNorm;
 		}
 
 		if (mesh_.neighboursOfCells()[i].size()
@@ -202,44 +180,9 @@ schemi::volumeField<schemi::tensor> schemi::TVDLimiter(
 									value.boundCond()[surfaceIndex], i,
 									surfaceIndex, compt));
 
-					neighbourGradientsOfSurfaces.emplace_back(
-							tensor(
-									std::get<0>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<1>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<2>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<0>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<1>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<2>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<0>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm()),
-									std::get<1>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm()),
-									std::get<2>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm())));
+					neighbourGradientsOfSurfaces.push_back(
+							(boundaryCellValue - value.cval()[i])
+									/ deltaVectorMag * deltaVectorNorm);
 				}
 			}
 		}
@@ -307,36 +250,8 @@ schemi::volumeField<schemi::tensor3> schemi::TVDLimiter(
 
 			const vector deltaVectorNorm(deltaVector / deltaVectorMag);
 
-			for (std::size_t j = 0; j < vector::vsize; ++j)
-			{
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j] = std::get<0>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j + 1] = std::get<1>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j + 2] = std::get<2>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j + 3] = std::get<3>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j + 4] = std::get<4>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j + 5] = std::get<5>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j + 6] = std::get<6>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j + 7] = std::get<7>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-				neighbourGradientsOfSurfaces[cx].wr()[3 * j + 8] = std::get<8>(
-						(value.cval()[cellIndex] - value.cval()[i])())
-						/ deltaVectorMag * deltaVectorNorm()[j];
-			}
+			neighbourGradientsOfSurfaces[cx] = (value.cval()[cellIndex]
+					- value.cval()[i]) / deltaVectorMag * deltaVectorNorm;
 		}
 
 		if (mesh_.neighboursOfCells()[i].size()
@@ -371,118 +286,9 @@ schemi::volumeField<schemi::tensor3> schemi::TVDLimiter(
 									value.boundCond()[surfaceIndex], i,
 									surfaceIndex, compt));
 
-					neighbourGradientsOfSurfaces.emplace_back(
-							tensor3(
-									std::get<0>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<1>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<2>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<3>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<4>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<5>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<6>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<7>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-									std::get<8>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<0>(deltaVectorNorm()),
-
-									std::get<0>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<1>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<2>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<3>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<4>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<5>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<6>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<7>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-									std::get<8>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<1>(deltaVectorNorm()),
-
-									std::get<0>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm()),
-									std::get<1>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm()),
-									std::get<2>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm()),
-									std::get<3>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm()),
-									std::get<4>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm()),
-									std::get<5>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm()),
-									std::get<6>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm()),
-									std::get<7>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm()),
-									std::get<8>(
-											(boundaryCellValue - value.cval()[i])())
-											/ deltaVectorMag
-											* std::get<2>(deltaVectorNorm())));
+					neighbourGradientsOfSurfaces.push_back(
+							(boundaryCellValue - value.cval()[i])
+									/ deltaVectorMag * deltaVectorNorm);
 				}
 			}
 		}

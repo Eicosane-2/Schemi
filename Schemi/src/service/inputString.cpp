@@ -12,6 +12,6 @@
 
 void schemi::inputString() noexcept
 {
-	std::string bufPauseString;
-	std::cin >> bufPauseString;
+	std::string bufPause;
+	std::cin >> bufPause;
 }
