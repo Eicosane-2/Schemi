@@ -20,6 +20,16 @@
 #include "HLLCKTSolver.hpp"
 #include "intExpPow.hpp"
 
+std::array<schemi::scalar, 2> schemi::abstractFlowSolver::RusanovSignalSpeeds(
+		const scalar uL, const scalar aL, const scalar uR,
+		const scalar aR) const noexcept
+{
+	const auto S = std::max(std::abs(uL) + aL, std::abs(uR) + aR);
+
+	return
+	{	-S, S};
+}
+
 std::array<schemi::scalar, 2> schemi::abstractFlowSolver::DavisSignalSpeeds(
 		const scalar uL, const scalar aL, const scalar uR,
 		const scalar aR) const noexcept

@@ -23,6 +23,8 @@ namespace schemi
 class abstractFlowSolver
 {
 protected:
+	std::array<scalar, 2> RusanovSignalSpeeds(const scalar uL, const scalar aL,
+				const scalar uR, const scalar aR) const noexcept;
 	std::array<scalar, 2> DavisSignalSpeeds(const scalar uL, const scalar aL,
 			const scalar uR, const scalar aR) const noexcept;
 	std::array<scalar, 2> EinfeldtSignalSpeeds(const scalar rhoL,
