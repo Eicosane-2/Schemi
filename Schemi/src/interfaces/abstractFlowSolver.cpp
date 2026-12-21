@@ -52,13 +52,13 @@ std::array<schemi::scalar, 2> schemi::abstractFlowSolver::EinfeldtSignalSpeeds(
 	const auto sRhoSum = sRhoL + sRhoR;
 
 	const auto uRoe = (uL * sRhoL + uR * sRhoR) / sRhoSum;
-	const auto aEnd = std::sqrt(
+	const auto aEinf = std::sqrt(
 			(pow<scalar, 2>(aL) * sRhoL + pow<scalar, 2>(aR) * sRhoR) / sRhoSum
 					+ 0.5 * sRhoL * sRhoR / pow<scalar, 2>(sRhoSum)
 							* pow<scalar, 2>(uR - uL));
 
 	return
-	{	std::min(uL - aL, uRoe - aEnd), std::max(uR + aR, uRoe + aEnd)};
+	{	std::min(uL - aL, uRoe - aEinf), std::max(uR + aR, uRoe + aEinf)};
 }
 
 schemi::abstractFlowSolver::~abstractFlowSolver() noexcept
