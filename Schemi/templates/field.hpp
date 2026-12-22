@@ -48,12 +48,12 @@ template<typename typeOfValue, typename typeOfEntity> struct field
 			valueField = std::valarray<typeOfValue>(value,
 					meshReference.cellsSize());
 
-			// boundaryConditionInfo.resize(meshReference.surfacesSize());
-			// for (std::size_t i = 0; i < boundaryConditionInfo.size(); ++i)
+			//boundaryConditionInfo.resize(meshReference.surfacesSize());
+			//for (std::size_t i = 0; i < boundaryConditionInfo.size(); ++i)
 			//{
 			//	boundaryConditionInfo[i].first = meshReference.bndType()[i];
 			//	boundaryConditionInfo[i].second = value;
-			// }
+			//}
 
 			fieldSize = meshReference.cellsSize();
 		}
